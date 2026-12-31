@@ -1,0 +1,48 @@
+﻿@model SafeText.Models.Login
+@{
+    ViewData["Title"] = "Login Page";
+    ViewData["NavbarColor"] = "bg-transparent";
+    ViewData["NavLinkColorHome"] = "text-light";
+    ViewData["NavLinkColorPrivacy"] = "text-light";
+    ViewData["BrandLinkColor"] = "text-light";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeText - Login</title>
+    <link rel="stylesheet" href="/css/Login.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="frame">
+            <h1>Login</h1>
+
+            <!-- Display the error message if it exists -->
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <form id="loginForm" action="/Login_Register/Login" method="POST">
+                <div class="textbox">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="Username" placeholder="Enter your username" required>
+                </div>
+                <div class="textbox">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="Password" placeholder="Enter your password" required>
+                </div>
+                <div class="button-container">
+                    <button type="submit" asp-action="Login">Login</button>
+                </div>
+                <span>Don't Have Account ? <a asp-action="Register">Register</a></span>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

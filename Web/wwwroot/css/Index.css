@@ -1,0 +1,100 @@
+﻿/* Ensure body and html take full height */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    flex-shrink: 0;
+    height: 70px; /* Increased header height */
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.navbar {
+    width: 100%;
+}
+
+    .navbar a {
+        color: inherit !important; /* Default text color */
+    }
+
+/* Main content should take the remaining space */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Master container for sidebar and content */
+.master {
+    display: flex;
+    width: 100%;
+    flex-grow: 1;
+    min-height: calc(100vh - 110px); /* Header + Footer height */
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 400px;
+    padding: 10px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 110px); /* Fill available space */
+    overflow-y: auto;
+    align-items: flex-start;
+    /* Updated styles */
+    background-color: black; /* Sidebar background */
+    color: white; /* Sidebar text color */
+}
+
+/* Content */
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    border-left: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 110px); /* Ensures it fills available space */
+}
+
+/* Ensure text area takes full height */
+.note-textarea {
+    flex-grow: 1;
+    width: 100%;
+    padding: 20px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    resize: none;
+    margin-bottom: 10px; /* Add space between textarea and button */
+}
+
+/* Fix Save Button width */
+.save-btn {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    align-self: flex-start;
+    width: auto;
+}
+
+/* Footer */
+footer {
+    flex-shrink: 0;
+    height: 40px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
